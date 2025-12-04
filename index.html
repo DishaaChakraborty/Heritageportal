@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Institute - Club Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.0FDYSwynEjAkkeMzOxmPmQAAAA?rs=1&pid=ImgDetMain" alt="Heritage Logo">
+                </div>
+                <div class="college-info">
+                    <h1>Heritage Institute of Technology</h1>
+                    <p>Excellence in Education & Innovation</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#clubs-section">Clubs</a></li>
+                    <li><a href="#events-section">Events</a></li>
+                    <li><a href="#gallery-section">Gallery</a></li>
+                    <li><a href="#contact-section">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-section" id="userSection">
+                <button class="login-btn" onclick="openModal('loginModal')">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Moving Banner -->
+    <div class="moving-banner">
+        <div class="moving-text">
+            🎓 Welcome to Heritage Institute Club Portal | Join Amazing Clubs | Build Your Future | Network with Peers | Explore Your Passions 🚀
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home-section">
+            <h1>Discover. Connect. Grow</h1>
+            <p>Join your college clubs today and unlock endless opportunities!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('clubs-section')">Explore Clubs</button>
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Join Now</button>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">🏛️</div>
+                <div class="stat-number" id="totalClubs">42</div>
+                <div class="stat-label">Active Clubs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" id="totalMembers">3,200+</div>
+                <div class="stat-label">Total Members</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-number" id="upcomingEvents">15+</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number" id="eventsCompleted">200+</div>
+                <div class="stat-label">Events Conducted</div>
+            </div>
+        </section>
+
+        <!-- Search and Filter Section -->
+        <section class="search-filter-section" id="clubs-section">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="searchInput"
+                placeholder="🔍 Search clubs by name or description...">
+            
+            <select class="filter-select" id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="academic">Academic & Technical</option>
+                <option value="cultural">Cultural & Arts</option>
+                <option value="communication">Communication & Personality</option>
+                <option value="health">Health & Fitness</option>
+                <option value="social">Social & Environmental</option>
+                <option value="career">Career & Entrepreneurship</option>
+                <option value="media">Media & Tech-Driven</option>
+            </select>
+        </section>
+
+        <!-- Clubs Grid -->
+        <section id="clubsContainer" class="clubs-grid">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Loading clubs...</p>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <div id="events-section" class="page-section">
+            <h2>Upcoming Events</h2>
+            <p style="color: rgba(255, 255, 255, 0.9); text-align: center; margin-bottom: 2rem;">
+                Don't miss out on these exciting events and activities!
+            </p>
+            <div class="events-grid">
+                <div class="event-card">
+                    <h4>🎪 Annual Cultural Fest - "Euphoria 2025"</h4>
+                    <p><strong>Date:</strong> March 15-17, 2025</p>
+                    <p><strong>Venue:</strong> Main Campus Auditorium</p>
+                    <p>Three days of cultural performances, competitions, and celebrity shows. Register your club performances now!</p>
+                </div>
+                <div class="event-card">
+                    <h4>💻 TechFest - "Innovation Summit"</h4>
+                    <p><strong>Date:</strong> April 5-7, 2025</p>
+                    <p><strong>Venue:</strong> Engineering Block</p>
+                    <p>Hackathons, coding competitions, tech talks, and startup showcase. Prizes worth ₹2 lakhs!</p>
+                </div>
+                <div class="event-card">
+                    <h4>🏆 Inter-College Sports Meet</h4>
+                    <p><strong>Date:</strong> February 20-25, 2025</p>
+                    <p><strong>Venue:</strong> Sports Complex</p>
+                    <p>Cricket, football, basketball, and athletics competitions with colleges across the state.</p>
+                </div>
+                <div class="event-card">
+                    <h4>🎭 Drama Competition - "Stage Craft"</h4>
+                    <p><strong>Date:</strong> March 2, 2025</p>
+                    <p><strong>Venue:</strong> Auditorium</p>
+                    <p>Showcase your acting skills in this inter-club drama competition. Theme: Social Issues.</p>
+                </div>
+                <div class="event-card">
+                    <h4>🌱 Environmental Awareness Week</h4>
+                    <p><strong>Date:</strong> June 1-7, 2025</p>
+                    <p><strong>Venue:</strong> Campus Wide</p>
+                    <p>Tree plantation, clean-up drives, and sustainability workshops. Join the green movement!</p>
+                </div>
+                <div class="event-card">
+                    <h4>🎯 Entrepreneurship Workshop</h4>
+                    <p><strong>Date:</strong> February 15, 2025</p>
+                    <p><strong>Venue:</strong> Conference Hall</p>
+                    <p>Learn from successful entrepreneurs about startup strategies and business development.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div id="gallery-section" class="page-section">
+            <h2>Gallery</h2>
+            <p style="color: rgba(255, 255, 255, 0.9); text-align: center; margin-bottom: 2rem;">
+                Memories from our amazing club activities and events!
+            </p>
+            <div class="gallery-grid">
+                <div class="gallery-item">🎪 Cultural Fest 2024</div>
+                <div class="gallery-item">💻 Hackathon Winners</div>
+                <div class="gallery-item">🏆 Sports Championship</div>
+                <div class="gallery-item">🤖 Robotics Competition</div>
+                <div class="gallery-item">🎭 Drama Performance</div>
+                <div class="gallery-item">🌱 Tree Plantation Drive</div>
+                <div class="gallery-item">🎵 Music Concert</div>
+                <div class="gallery-item">🗣️ Debate Competition</div>
+                <div class="gallery-item">💃 Dance Performance</div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact-section" class="page-section">
+            <h2>Contact Us</h2>
+            <p style="color: rgba(255, 255, 255, 0.9); text-align: center; margin-bottom: 2rem;">
+                Get in touch with us for any queries or suggestions!
+            </p>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Full Name</label>
+                        <input type="text" id="contactName" name="contactName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" name="contactEmail" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactSubject">Subject</label>
+                        <input type="text" id="contactSubject" name="contactSubject" placeholder="What is this about?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" name="contactMessage" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+            <div style="margin-top: 3rem; text-align: center;">
+                <h3 style="color: white; margin-bottom: 1rem;">Contact Information</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">📍 Heritage Institute of Technology, Kolkata, West Bengal</p>
+                <p style="color: rgba(255, 255, 255, 0.9);">📞 +91 33 6608 2000</p>
+                <p style="color: rgba(255, 255, 255, 0.9);">✉️ clubs@heritage.edu.in</p>
+            </div>
+        </div>
+
+        <!-- Social Section -->
+        <section class="social-section">
+            <h2>Stay Connected</h2>
+            <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem;">
+                Follow us on social media for latest updates and events
+            </p>
+            <div class="social-icons">
+                <a href="https://facebook.com/kbtheritage" class="social-icon" target="_blank" aria-label="Facebook">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/facebook.svg" alt="Facebook">
+                </a>
+                <a href="https://instagram.com/hitkbeats" class="social-icon" target="_blank" aria-label="Instagram">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/instagram.svg" alt="Instagram">
+                </a>
+                <a href="https://x.com/heritagekol" class="social-icon" target="_blank" aria-label="Twitter">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/x.svg" alt="Twitter">
+                </a>
+                <a href="https://wa.me/919876543210" class="social-icon" target="_blank" aria-label="WhatsApp">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/whatsapp.svg" alt="WhatsApp">
+                </a>
+                <a href="https://youtube.com/heritage.edu" class="social-icon" target="_blank" aria-label="YouTube">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/youtube.svg" alt="YouTube">
+                </a>
+                <a href="https://g.co/kgs/BHspNUh" class="social-icon" target="_blank" aria-label="Website">
+                    <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/internetexplorer.svg" alt="Website">
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Heritage Institute of Technology. All rights reserved.</p>
+        <p>Empowering minds, Building futures</p>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">Club Portal Login</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: #666;">
+                Use your registered credentials to access your portal.
+            </p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="your.email@heritage.edu.in">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                <p style="text-align: center; margin-top: 1rem; color: #666;">
+                    Don't have an account? 
+                    <a href="#" onclick="openModal('registerModal'); closeModal('loginModal');" 
+                       style="color: #D8A7B1; font-weight: 600;">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">Create Account</h2>
+            <form id="registerForm" >
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="your.email@heritage.edu.in">
+                </div>
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" name="roll_number" required placeholder="HIT/CSE/21/001">
+                </div>
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department" required>
+                        <option value="">Select Department</option>
+                        <option value="CSE">Computer Science</option>
+                        <option value="ECE">Electronics & Communication</option>
+                        <option value="ME">Mechanical</option>
+                        <option value="CE">Civil</option>
+                        <option value="EE">Electrical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Year of Study</label>
+                    <select name="year_of_study" required>
+                        <option value="">Select Year</option>
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required minlength="6" placeholder="Minimum 6 characters">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Join Club Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('joinModal')">&times;</span>
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">
+                Join <span id="clubNameDisplay"></span>
+            </h2>
+            <form id="joinForm">
+                <input type="hidden" id="joinClubId" name="club_id">
+                <div class="form-group">
+                    <label>Why do you want to join this club?</label>
+                    <textarea name="reason" required 
+                              placeholder="Tell us about your interests and what you hope to achieve..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

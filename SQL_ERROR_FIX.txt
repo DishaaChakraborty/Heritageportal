@@ -1,0 +1,132 @@
+🔧 FIX FOR SQL IMPORT ERROR
+═══════════════════════════════════════════════════════════════════════════
+
+ERROR YOU GOT:
+  #1054 - Unknown column 'password_hash' in 'field list'
+
+WHY IT HAPPENED:
+  The database_setup.sql file had a mismatch between:
+  - Column name in table definition: password_hash
+  - But might have been created differently
+
+THE FIX (Already Applied):
+═════════════════════════════════════════════════════════════════════════
+
+✅ Updated database_setup.sql to:
+  1. DROP existing database (if it exists)
+  2. Change column name to: password (not password_hash)
+  3. Update all INSERT statements to use: password
+
+WHAT YOU NEED TO DO NOW:
+═════════════════════════════════════════════════════════════════════════
+
+Step 1: Delete Old Database (if it exists)
+  ├─ Go to phpMyAdmin
+  ├─ Find "heritage_club_portal" in left panel
+  ├─ Right-click → Drop
+  ├─ Click "Yes" to confirm deletion
+
+Step 2: Run Updated SQL File
+  ├─ In phpMyAdmin, click "Import" tab
+  ├─ Click "Choose File"
+  ├─ Select: database_setup.sql (updated version)
+  ├─ Click "Go"
+  ├─ Wait for: "Import has been successfully finished"
+
+Step 3: Verify Success
+  ├─ Check left panel for "heritage_club_portal" database
+  ├─ Click to expand it
+  ├─ You should see 6 tables:
+  │  ├─ users
+  │  ├─ clubs
+  │  ├─ join_requests
+  │  ├─ user_clubs
+  │  ├─ events
+  │  └─ contact_messages
+
+Step 4: Test
+  ├─ Go to http://localhost/Heritage_portal/index.html
+  ├─ Click Login
+  ├─ Enter: admin@heritage.edu.in / admin123
+  ├─ You should see admin dashboard ✅
+
+═════════════════════════════════════════════════════════════════════════
+
+IF YOU STILL GET AN ERROR:
+═════════════════════════════════════════════════════════════════════════
+
+Option 1: Start Fresh
+  1. In phpMyAdmin, click "Databases" tab
+  2. Find and DROP heritage_club_portal completely
+  3. Wait 5 seconds
+  4. Import database_setup.sql again
+
+Option 2: Manual SQL Entry
+  1. In phpMyAdmin, click "SQL" tab
+  2. Copy entire content of database_setup.sql
+  3. Paste into SQL editor
+  4. Click "Go"
+
+Option 3: Check Table Structure
+  1. In phpMyAdmin, go to heritage_club_portal
+  2. Click on "users" table
+  3. Click "Structure" tab
+  4. Look for password column (should be VARCHAR 255)
+  5. If column name is wrong, drop table and re-import SQL
+
+═════════════════════════════════════════════════════════════════════════
+
+WHAT CHANGED IN database_setup.sql:
+═════════════════════════════════════════════════════════════════════════
+
+Before:
+  CREATE TABLE users (
+    ...
+    password_hash VARCHAR(255) NOT NULL,
+    ...
+  )
+  
+  INSERT INTO users (..., password_hash, ...)
+  VALUES (..., 'hash', ...)
+
+After:
+  CREATE TABLE users (
+    ...
+    password VARCHAR(255) NOT NULL,
+    ...
+  )
+  
+  INSERT INTO users (..., password, ...)
+  VALUES (..., 'hash', ...)
+
+Also added:
+  DROP DATABASE IF EXISTS heritage_club_portal;
+  (Clears old database before creating new one)
+
+═════════════════════════════════════════════════════════════════════════
+
+TEST CREDENTIALS (After Successful Import):
+═════════════════════════════════════════════════════════════════════════
+
+Admin:
+  Email: admin@heritage.edu.in
+  Password: admin123
+
+Students:
+  rajesh.kumar@heritage.edu.in / test123
+  priya.singh@heritage.edu.in / test123
+  arjun.das@heritage.edu.in / test123
+
+═════════════════════════════════════════════════════════════════════════
+
+NEXT STEPS:
+═════════════════════════════════════════════════════════════════════════
+
+1. Delete old database and re-import updated SQL
+2. Verify 6 tables are created
+3. Test login with admin credentials
+4. Follow QUICK_START.txt for rest of setup
+
+═════════════════════════════════════════════════════════════════════════
+
+YOU'RE GOOD TO GO! 🚀

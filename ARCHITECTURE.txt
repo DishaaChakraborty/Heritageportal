@@ -1,0 +1,337 @@
+DATABASE & API ARCHITECTURE DIAGRAM
+═══════════════════════════════════════════════════════════════════════════
+
+                        YOUR APPLICATION
+                        ═══════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────┐
+│                                                                          │
+│  FRONTEND (Browser) - JavaScript                                        │
+│  ┌────────────────────────────────────────────────────────────────────┐ │
+│  │                                                                    │ │
+│  │  index.html ──┐                                                   │ │
+│  │  admindashboard.html ─┐                                          │ │
+│  │  studentdashboard.html ──┐                                       │ │
+│  │                          ↓                                       │ │
+│  │                    script.js                                    │ │
+│  │                    ┌────────────────┐                          │ │
+│  │                    │ loadAdminReqs()│                          │ │
+│  │                    │ approveRequest│                           │ │
+│  │                    │ rejectRequest │                           │ │
+│  │                    └────────────────┘                          │ │
+│  │                          │                                     │ │
+│  │  MockData (for UI):      ↓                                     │ │
+│  │  ┌──────────────────────────────────┐                         │ │
+│  │  │ MOCK_USERS (for browsing)       │                         │ │
+│  │  │ ALL_CLUBS (for browsing)        │                         │ │
+│  │  │ MOCK_EVENTS (for browsing)      │                         │ │
+│  │  └──────────────────────────────────┘                         │ │
+│  │          ↓                                                    │ │
+│  │    Displays static content                                   │ │
+│  │    (browsing clubs, events, etc.)                            │ │
+│  │                                                              │ │
+│  └────────────────────────────────────────────────────────────────────┘ │
+│                          │                                             │
+│                   HTTP POST/GET                                        │
+│                          │                                             │
+│                          ↓                                             │
+│  ┌────────────────────────────────────────────────────────────────────┐ │
+│  │                                                                    │ │
+│  │  BACKEND (Server) - PHP                                          │ │
+│  │  ┌────────────────────────────────────────────────────────────┐  │ │
+│  │  │                                                            │  │ │
+│  │  │  api.php - REST API Endpoints                            │  │ │
+│  │  │  ─────────────────────────────                            │  │ │
+│  │  │  GET  /api.php/clubs                                      │  │ │
+│  │  │  POST /api.php/auth/login                                 │  │ │
+│  │  │  POST /api.php/auth/register                              │  │ │
+│  │  │  POST /api.php/join_club                                  │  │ │
+│  │  │  GET  /api.php/join_requests                              │  │ │
+│  │  │  POST /api.php/admin/approve_request    ← NEW!            │  │ │
+│  │  │  POST /api.php/admin/reject_request     ← NEW!            │  │ │
+│  │  │                                                            │  │ │
+│  │  └────────────────────────────────────────────────────────────┘  │ │
+│  │                          │                                       │ │
+│  │                   SQL Queries                                   │ │
+│  │                          │                                       │ │
+│  │                          ↓                                       │ │
+│  │  ┌────────────────────────────────────────────────────────────┐  │ │
+│  │  │  Database Connection (PDO)                               │  │ │
+│  │  │  ────────────────────────                                │  │ │
+│  │  │  $pdo = new PDO("mysql:...")                             │  │ │
+│  │  │                                                          │  │ │
+│  │  └────────────────────────────────────────────────────────────┘  │ │
+│  │                          │                                       │ │
+│  └──────────────────────────┼───────────────────────────────────────┘ │
+│                             │                                         │
+│                      Network Socket                                   │
+│                             │                                         │
+└─────────────────────────────┼─────────────────────────────────────────┘
+                              ↓
+
+                       DATABASE (Persistent)
+                       ═════════════════════════════════════════════════════
+
+            MySQL Server (localhost:3306)
+            ┌──────────────────────────────────────────────┐
+            │                                              │
+            │  Database: heritage_club_portal             │
+            │  ─────────────────────────────              │
+            │                                              │
+            │  Tables:                                    │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ users                                │  │
+            │  │ ├─ user_id (PK)                      │  │
+            │  │ ├─ email, password, role             │  │
+            │  │ ├─ full_name, roll_number            │  │
+            │  │ └─ account_status                    │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ clubs                                │  │
+            │  │ ├─ club_id (PK)                      │  │
+            │  │ ├─ club_name, category               │  │
+            │  │ ├─ description, member_count         │  │
+            │  │ └─ mentor details                    │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ join_requests                        │  │
+            │  │ ├─ request_id (PK)                   │  │
+            │  │ ├─ user_id (FK)                      │  │
+            │  │ ├─ club_id (FK)                      │  │
+            │  │ ├─ reason                            │  │
+            │  │ ├─ status: pending/approved/rejected │  │ ← KEY!
+            │  │ └─ submitted_date, reviewed_date     │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ user_clubs                           │  │
+            │  │ ├─ user_club_id (PK)                 │  │
+            │  │ ├─ user_id (FK)                      │  │
+            │  │ ├─ club_id (FK)                      │  │
+            │  │ └─ join_date                         │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ events                               │  │
+            │  │ ├─ event_id (PK)                     │  │
+            │  │ ├─ club_id (FK)                      │  │
+            │  │ ├─ title, description, date, venue   │  │
+            │  │ └─ max_participants                  │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            │  ┌──────────────────────────────────────┐  │
+            │  │ contact_messages                     │  │
+            │  │ ├─ message_id (PK)                   │  │
+            │  │ ├─ name, email, subject, message     │  │
+            │  │ └─ status: unread/read/replied       │  │
+            │  └──────────────────────────────────────┘  │
+            │                                              │
+            └──────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+
+DATA FLOW: ADMIN APPROVES A JOIN REQUEST
+═══════════════════════════════════════════════════════════════════════════
+
+Step 1: Display Pending Requests
+────────────────────────────────────────────────────────────────────────
+  Admin opens admindashboard.html
+           ↓
+  script.js calls: loadAdminRequests()
+           ↓
+  JavaScript: fetch('api.php/join_requests?status=pending')
+           ↓
+  api.php queries database:
+    SELECT r.*, u.full_name, u.email, c.club_name
+    FROM join_requests r
+    JOIN users u ON r.user_id = u.user_id
+    JOIN clubs c ON r.club_id = c.club_id
+    WHERE r.status = 'pending'
+           ↓
+  Database returns pending requests
+           ↓
+  Display on admin dashboard with Approve/Reject buttons ✓
+
+Step 2: Admin Clicks "APPROVE"
+────────────────────────────────────────────────────────────────────────
+  JavaScript: fetch('api.php/admin/approve_request', {
+    method: 'POST',
+    body: JSON.stringify({request_id: 1})
+  })
+           ↓
+  api.php receives request_id=1
+           ↓
+  SQL UPDATE: UPDATE join_requests SET status='approved' WHERE request_id=1
+           ↓
+  SQL INSERT: INSERT INTO user_clubs (user_id, club_id, join_date)
+           ↓
+  Database updated ✓
+           ↓
+  api.php sends JSON response: {success: true}
+
+Step 3: UI Updates
+────────────────────────────────────────────────────────────────────────
+  JavaScript receives success response
+           ↓
+  Call loadAdminRequests() again
+           ↓
+  Fetch from database again
+           ↓
+  Request is no longer in "pending" list (now "approved") ✓
+           ↓
+  UI refreshes automatically
+
+Step 4: REFRESH PAGE (The Critical Test!)
+────────────────────────────────────────────────────────────────────────
+  User hits F5 (Refresh)
+           ↓
+  Browser reloads page
+           ↓
+  script.js loads fresh
+           ↓
+  loadAdminRequests() called again
+           ↓
+  Fetches from database AGAIN
+           ↓
+  Database still has the approval! ✓
+           ↓
+  Request still shows as "approved" ✓
+           ↓
+  NO DATA LOSS! ✅
+
+═══════════════════════════════════════════════════════════════════════════
+
+KEY DIFFERENCE FROM BEFORE
+═══════════════════════════════════════════════════════════════════════════
+
+BEFORE (Memory Only):
+────────────────────────────────────────────────────────────────────────
+  loadAdminRequests() {
+    const requests = JOIN_REQUESTS.filter(r => r.status === 'pending')
+    // ↑ Reading from JavaScript variable in memory
+    // ↑ When page refreshes, variable resets to initial value
+    // ↑ Changes are lost
+  }
+
+AFTER (Database):
+────────────────────────────────────────────────────────────────────────
+  loadAdminRequests() {
+    fetch('api.php/join_requests')  // ← Fetch from SERVER
+    .then(r => r.json())
+    .then(data => {
+      const requests = data.filter(r => r.status === 'pending')
+      // ↑ Reading from DATABASE
+      // ↑ Database is permanent
+      // ↑ Changes persist forever
+    })
+  }
+
+═══════════════════════════════════════════════════════════════════════════
+
+DATABASE RELATIONSHIPS (ER Diagram Simplified)
+═══════════════════════════════════════════════════════════════════════════
+
+        ┌────────────────┐
+        │     users      │
+        │   (user_id)    │
+        └────────────────┘
+              ↓ ↓
+              │ └─────────────────────┐
+              │                       │
+        ┌─────────────────────┐  ┌────────────────┐
+        │   join_requests     │  │  user_clubs    │
+        │ (request_id, PK)    │  │ (user_club_id) │
+        │ (user_id, FK)   ──→ │  │ (user_id, FK)  │
+        │ (club_id, FK)   ──┐ │  │ (club_id, FK)  │
+        │ status (KEY!)   │ │  │ (join_date)    │
+        │                 │ │  └────────────────┘
+        │ approved=1      │ │         ↓
+        │ pending=2       │ │         │
+        │ rejected=3      │ │         │
+        └─────────────────────┘  │
+              ↓ ↓                 │
+              │ └─────────────┐   │
+              │               │   │
+        ┌─────────────────────┘   │
+        │                         │
+        │          ┌──────────────┘
+        │          ↓
+        └─→ ┌──────────────┐
+            │    clubs     │
+            │  (club_id)   │
+            └──────────────┘
+
+Flow Example:
+  1. User (user_id=2) joins Club (club_id=3)
+  2. Entry created in join_requests: status='pending'
+  3. Admin approves request
+  4. Status changed to 'approved'
+  5. Entry created in user_clubs: user_id=2, club_id=3
+  6. Student now member of club ✓
+
+═══════════════════════════════════════════════════════════════════════════
+
+API ENDPOINTS CREATED/AVAILABLE
+═══════════════════════════════════════════════════════════════════════════
+
+Authentication:
+  POST /api.php/auth/login
+    Body: {email, password}
+    Response: {user_id, role, email, ...}
+
+  POST /api.php/auth/register
+    Body: {full_name, email, password, roll_number, ...}
+    Response: {success, user_id}
+
+Club Operations:
+  GET /api.php/clubs
+    Query: ?search=term&category=academic
+    Response: [{club_id, club_name, ...}, ...]
+
+  GET /api.php/clubs/:id
+    Response: {club_id, description, members, ...}
+
+Join Requests (NEW/UPDATED):
+  GET /api.php/join_requests
+    Query: ?user_id=2 (optional, shows requests for user)
+    Response: [{request_id, club_id, status, ...}, ...]
+
+  POST /api.php/join_club
+    Body: {club_id, reason}
+    Response: {success, request_id}
+
+Admin Approval (NEW):
+  POST /api.php/admin/approve_request
+    Body: {request_id}
+    Response: {success, message}
+    Side Effects:
+      - join_requests.status = 'approved'
+      - INSERT into user_clubs
+
+  POST /api.php/admin/reject_request
+    Body: {request_id}
+    Response: {success, message}
+    Side Effects:
+      - join_requests.status = 'rejected'
+
+═══════════════════════════════════════════════════════════════════════════
+
+PERSISTENCE GUARANTEE
+═══════════════════════════════════════════════════════════════════════════
+
+Your data is safe in database from:
+  ✅ Page refresh (Ctrl+R)
+  ✅ Browser close and reopen
+  ✅ Server restart (if proper backup)
+  ✅ Power loss (if saved to disk)
+  ✅ Multiple concurrent users
+  ✅ Computer crash (data in DB, not RAM)
+
+Worst case scenario:
+  ❌ You accidentally DELETE from database
+  ❌ Hard drive fails
+  Solution: Regular database backups!
+
+═══════════════════════════════════════════════════════════════════════════

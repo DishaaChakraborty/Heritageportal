@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Heritage Institute</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.0FDYSwynEjAkkeMzOxmPmQAAAA?rs=1&pid=ImgDetMain" alt="Heritage Logo">
+                </div>
+                <div class="college-info">
+                    <h1>Heritage Institute of Technology</h1>
+                    <p>Admin Control Panel</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="admindashboard.html">Dashboard</a></li>
+                    <li><a href="#clubs-management">Clubs</a></li>
+                    <li><a href="#events-management">Events</a></li>
+                    <li><a href="#users-management">Users</a></li>
+                </ul>
+            </nav>
+
+            <div class="user-section" id="userSection">
+                <button class="login-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Moving Banner -->
+    <div class="moving-banner">
+        <div class="moving-text">
+            👑 Admin Control Panel | Manage Clubs, Events & Users | Monitor Portal Activity 🛡️
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="hero" style="padding: 2rem 0;">
+            <h1>Admin Dashboard</h1>
+            <p id="adminInfo">Welcome, Administrator</p>
+        </section>
+
+        <!-- Admin Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon">🏛️</div>
+                <div class="stat-number" id="totalClubsAdmin">38</div>
+                <div class="stat-label">Total Clubs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" id="totalUsersAdmin">2,450</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-number" id="pendingRequestsAdmin">24</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-number" id="totalEventsAdmin">12</div>
+                <div class="stat-label">Upcoming Events</div>
+            </div>
+        </section>
+
+        <!-- Management Actions -->
+        <div class="page-section">
+            <h2>Quick Management Tools</h2>
+            <div class="management-grid">
+                <div class="action-card" style="--card-border-color: #D8A7B1;">
+                    <h5><i class="fa-solid fa-sitemap"></i> Manage Clubs</h5>
+                    <p>Add new clubs, edit existing club information, or remove inactive clubs from the portal.</p>
+                    <button class="admin-action-btn-styled" style="background: #D8A7B1;" onclick="scrollToSection('clubs-management')">
+                        Manage Clubs
+                    </button>
+                </div>
+
+                <div class="action-card" style="--card-border-color: #556B2F;">
+                    <h5><i class="fa-solid fa-calendar-plus"></i> Manage Events</h5>
+                    <p>Create, update, or delete events. Set event dates, venues, and registration details.</p>
+                    <button class="admin-action-btn-styled" style="background: #556B2F;" onclick="scrollToSection('events-management')">
+                        Manage Events
+                    </button>
+                </div>
+
+                <div class="action-card" style="--card-border-color: #667eea;">
+                    <h5><i class="fa-solid fa-users-gear"></i> Manage Users</h5>
+                    <p>View all registered users, edit user roles, and manage student accounts.</p>
+                    <button class="admin-action-btn-styled" style="background: #667eea;" onclick="scrollToSection('users-management')">
+                        Manage Users
+                    </button>
+                </div>
+
+                <div class="action-card" style="--card-border-color: #e74c3c;">
+                    <h5><i class="fa-solid fa-user-check"></i> Approve Requests</h5>
+                    <p>Review and approve or reject student club join requests from the portal.</p>
+                    <button class="admin-action-btn-styled" style="background: #e74c3c;" onclick="scrollToSection('requests-management')">
+                        View Requests
+                    </button>
+                </div>
+
+                <div class="action-card" style="--card-border-color: #f39c12;">
+                    <h5><i class="fa-solid fa-envelope"></i> Contact Messages</h5>
+                    <p>View and respond to contact form submissions from students and visitors.</p>
+                    <button class="admin-action-btn-styled" style="background: #f39c12;" onclick="scrollToSection('messages-management')">
+                        View Messages
+                    </button>
+                </div>
+
+                <div class="action-card" style="--card-border-color: #16a085;">
+                    <h5><i class="fa-solid fa-chart-line"></i> Analytics</h5>
+                    <p>View detailed reports on portal activity, membership trends, and event participation.</p>
+                    <button class="admin-action-btn-styled" style="background: #16a085;" onclick="showToast('Analytics feature coming soon!', 'default')">
+                        View Analytics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clubs Management Section -->
+        <div id="clubs-management" class="page-section">
+            <h2>Clubs Management</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="openModal('addClubModal')">
+                    ➕ Add New Club
+                </button>
+            </div>
+            <div id="adminClubsContainer" class="clubs-grid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading clubs...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Management Section -->
+        <div id="events-management" class="page-section">
+            <h2>Events Management</h2>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <button class="btn btn-primary" onclick="openModal('addEventModal')">
+                    ➕ Add New Event
+                </button>
+            </div>
+            <div id="adminEventsContainer" class="events-grid">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading events...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Join Requests Management -->
+        <div id="requests-management" class="page-section">
+            <h2>Pending Join Requests</h2>
+            <div id="adminRequestsContainer" style="max-width: 1000px; margin: 0 auto;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading requests...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Messages Management -->
+        <div id="messages-management" class="page-section">
+            <h2>Contact Messages</h2>
+            <div id="adminMessagesContainer" style="max-width: 1000px; margin: 0 auto;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading messages...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="users-management" class="page-section">
+            <h2>User Management</h2>
+            <div id="adminUsersContainer" style="max-width: 1200px; margin: 0 auto;">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Loading users...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 Heritage Institute of Technology. All rights reserved.</p>
+        <p>Empowering minds, Building futures</p>
+    </footer>
+
+    <!-- Add Club Modal -->
+    <div id="addClubModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addClubModal')">&times;</span>
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">Add New Club</h2>
+            <form id="addClubForm">
+                <div class="form-group">
+                    <label>Club Name</label>
+                    <input type="text" name="club_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="academic">Academic & Technical</option>
+                        <option value="cultural">Cultural & Arts</option>
+                        <option value="communication">Communication & Personality</option>
+                        <option value="health">Health & Fitness</option>
+                        <option value="social">Social & Environmental</option>
+                        <option value="career">Career & Entrepreneurship</option>
+                        <option value="media">Media & Tech-Driven</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Faculty Advisor</label>
+                    <input type="text" name="faculty_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Club Head</label>
+                    <input type="text" name="head_name">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Club</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('addEventModal')">&times;</span>
+            <h2 style="color: #2c3e50; margin-bottom: 1.5rem;">Add New Event</h2>
+            <form id="addEventForm">
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Venue</label>
+                    <input type="text" name="venue" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Club</label>
+                    <select name="club_id" id="eventClubSelect" required>
+                        <option value="">Select Club</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load admin dashboard data when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAdminDashboard();
+        });
+    </script>
+</body>
+</html>
